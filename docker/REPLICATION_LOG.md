@@ -162,7 +162,8 @@ Run with `-e DEMO_CASES=5 -e DEMO_TIMEOUT=60` (4m54s):
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2023/repos/arc-l__dcbs
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/arc-l__dcbs.git
+cd arc-l__dcbs
 docker build --progress=plain -t osrr/arc-l__dcbs:demo .
 docker run --rm --name osrr_dcbs osrr/arc-l__dcbs:demo
 # closer to the paper's setting:
