@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/CMakeLists.txt, docker/run_benchmark.py
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: bundled maps (map/*.map) + downloaded DDM sub-problem databases from arc-l/ddm (14 .db files, ~42 MB) + OR-tools 9.5 C++ binary; instances generated (seeded random)
-demo: headless mini-benchmark: globally dense random instances on 20x20 empty, warehouse (24x18) and lak103f (24x24) with ECBS(w=1.5)/DDM/DCBS, and locally dense corner-block rearrangement on 20x20 with ECBS/DDM/DCBS/SCBS; 3 instances per point, 20 s limit, every plan validated
+demo: "headless mini-benchmark: globally dense random instances on 20x20 empty, warehouse (24x18) and lak103f (24x24) with ECBS(w=1.5)/DDM/DCBS, and locally dense corner-block rearrangement on 20x20 with ECBS/DDM/DCBS/SCBS; 3 instances per point, 20 s limit, every plan validated"
 run_command: docker build --progress=plain -t osrr/arc-l__dcbs:demo . && docker run --rm --name osrr_dcbs osrr/arc-l__dcbs:demo
 result: success
-result_detail: 78 runs in 91 s, 0 invalid plans; globally dense solved ECBS 10/18, DDM 16/18, DCBS 14/18 (DCBS MKPN/LB 1.6-1.9 vs DDM 4.8-7.8); locally dense ECBS 0/6, DDM 5/6, DCBS 3/6, SCBS 6/6 (0.03-0.17 s, MKPN/LB 2.6-2.9); 60 s/5-instance run: DCBS 25/30 vs ECBS 24/30, SCBS 8/10 vs ECBS 0/10; PASS
+result_detail: "78 runs in 91 s, 0 invalid plans; globally dense solved ECBS 10/18, DDM 16/18, DCBS 14/18 (DCBS MKPN/LB 1.6-1.9 vs DDM 4.8-7.8); locally dense ECBS 0/6, DDM 5/6, DCBS 3/6, SCBS 6/6 (0.03-0.17 s, MKPN/LB 2.6-2.9); 60 s/5-instance run: DCBS 25/30 vs ECBS 24/30, SCBS 8/10 vs ECBS 0/10; PASS"
 fixes: own CMakeLists in docker/ (upstream requires exactly Python 3.6 and hardcodes /usr/local/lib/libortools.so without include path); OR-tools pinned to v9.5 (old StarGraph/MaxFlow API); DDM databases (loaded by relative path data/ddm-database/ and database/, not in repo) fetched from arc-l/ddm@e3acd44; C++ per-expansion stdout discarded; new benchmark/validator script because the upstream drivers need unbundled ./instances/*.json and LaTeX
 image_size: 1.03 GB
 build_minutes: 2
 work_minutes: 50
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
